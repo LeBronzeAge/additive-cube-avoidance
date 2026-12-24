@@ -1,42 +1,91 @@
 # An Additive-Cube-Free Infinite Word over {0,1,3}
 
-[Verification entry point](verify_all.py) · [Expected output](expected-output.txt)
+Computational supplement to the paper by Yuxuan Jiang.
 
-Computational supplement to Yuxuan Jiang's manuscript. The verifier checks the proposed morphism. It does not search for new morphisms.
+This repository contains the code used to verify the proposed morphism and reproduce the computational results in the paper.
 
-## Reproduction
+## Running the verification
 
-Use Python 3.10 or later. No packages, network access or external input files are required. Run from the directory containing the script.
+Requires Python 3.10 or later. No external packages are required.
+
+To run the complete verification, execute
 
 ```sh
 python3 verify_all.py
 ```
 
-Leave assertions enabled. The program refuses to run with optimisation enabled. A successful run exits with status zero and prints the values in `expected-output.txt`. On a failed assertion, stop and investigate the mismatch. Counts alone do not certify the search.
+The expected output is provided in [expected-output.txt](expected-output.txt).
 
-## Individual checks
+All assertions must remain enabled. A successful run terminates with exit status zero.
 
-Run any of these scripts directly from this directory:
+## Repository structure
 
-| Script | Check |
+Each verification script can also be run independently.
+
+| File | Description |
 | --- | --- |
-| `verify_binary.py` | Binary alphabet |
-| `verify_internal.py` | Individual morphism images |
-| `verify_bounds.py` | Spectral and coordinate bounds |
-| `verify_vectors.py` | Admissible vectors (recomputes bounds) |
-| `verify_graph.py` | Graph search (recomputes bounds and vectors) |
-| `verify_all.py` | All checks in original order |
+| [verify_all.py](verify_all.py) | Runs all verification procedures |
+| [verify_binary.py](verify_binary.py) | Checks the binary alphabet case |
+| [verify_internal.py](verify_internal.py) | Checks for additive cubes within individual morphism images |
+| [verify_bounds.py](verify_bounds.py) | Verifies the spectral and coordinate bounds |
+| [verify_vectors.py](verify_vectors.py) | Enumerates the admissible vectors |
+| [verify_graph.py](verify_graph.py) | Performs the exhaustive graph search |
+| [common.py](common.py) | Shared definitions and functions |
+| [interval_arithmetic.py](interval_arithmetic.py) | Certified interval arithmetic |
 
-`common.py` and `interval_arithmetic.py` contain shared definitions. No intermediate data files are required. The full run reuses the computed bounds and vectors rather than recomputing them.
+## Computational results
 
-## What is checked
+| Quantity | Result |
+| --- | ---: |
+| Binary words examined | 1,024 |
+| Internal candidate cubes examined | 37 |
+| Integer vectors examined | 54,587 |
+| Admissible vectors | 2,211 |
+| Starting vertices | 9 |
+| Reachable vertices | 96,303 |
+| Reachable vertices satisfying Equation (8) | 0 |
 
-- The introductory binary claim is checked on all 1,024 binary words of length 10. On a binary alphabet, length and sum determine both letter counts.
-- The four images from Equation (2) are stored in the letter order 0, 1, 3, 4. The script checks 37 candidate cubes within them (Lemma 4.12).
-- Sections 5.2–5.3 use rational interval endpoints with denominator 10^40. Addition is exact, multiplication and reciprocals round outwards, and square roots use integer square roots with outward bounds. Sign changes isolate two real roots in disjoint intervals. Vieta's formulas give a non-real conjugate pair for the remaining roots, establishing distinctness. The eigenvector formula and characteristic polynomial are taken from the manuscript. Cramer's rule gives the rows needed from the two inverses. The code checks all printed strict thresholds before rounding the output for display.
-- Section 5.4 enumerates 54,587 vectors. Each entry of 10^12 Q lies within one unit of an integer used for the dot products. The absolute coordinate sum is at most 29. Thus the error per real projection is below 30 scaled units, and the complex modulus error is below 60 by the triangle inequality. For each vector the conjunction of the three tests must give the same answer with all thresholds increased and decreased by 60 scaled units. This leaves 2,211 vectors with no ambiguous classification.
-- Section 6 uses integer tuples. For each of 256 letter quadruples the script stores every pair of corrections from the same offset tuple, as well as the possible child letters and both transition corrections. It checks that all nine seeds are in the restricted graph. A breadth-first traversal tests each reached vertex, including the seeds, against its correction set. The traversal ends when the queue is empty. It visits 96,303 distinct vertices and finds no terminal hit.
+## Verification methods
 
-## Scope and attribution
+### Binary alphabet
 
-The proof that avoiding a hit suffices is in the manuscript, especially Propositions 4.13 and 5.3. This program does not formally verify those mathematical arguments. The code was developed with OpenAI ChatGPT assistance. The finite graph method follows Cassaigne, Currie, Schaeffer and Shallit, [Section 4.4](https://arxiv.org/abs/1106.5204), and Jamet and Rosenfeld, [Definitions 19 and 30, Proposition 32, Theorem 33 and Section 6](https://arxiv.org/abs/2611.17999). The script precomputes the correction pairs for each letter quadruple before traversal.
+All binary words of length 10 are enumerated and checked for additive cubes.
+
+### Individual morphism images (Lemma 4.12)
+
+Each of the four images of the morphism in Equation (2) is checked exhaustively for additive cubes.
+
+### Spectral and coordinate bounds (Sections 5.2–5.3)
+
+The numerical inequalities are verified using certified interval arithmetic with rational endpoints of denominator $10^{40}$.
+
+The implementation uses outward rounding to ensure that each computed interval contains the exact value. The characteristic polynomial and eigenvector formula are taken from the paper.
+
+### Admissible vectors (Section 5.4)
+
+All integer vectors satisfying the coordinate bounds are enumerated and tested for membership in $U$.
+
+To accelerate the computation, the entries of $Q$ are scaled by $10^{12}$ and approximated by integers. The resulting errors are bounded by 60 scaled units. Every membership test is checked with both increased and decreased thresholds to ensure an unambiguous classification.
+
+### Exhaustive graph search (Section 6)
+
+For each of the 256 letter quadruples, the possible correction pairs and transitions are precomputed.
+
+A breadth-first search is then performed from the nine starting vertices in the restricted ancestor graph. Every reachable vertex is tested against the corresponding set of correction pairs.
+
+The search terminates after visiting 96,303 distinct vertices, none of which satisfies Equation (8).
+
+## Scope
+
+The code verifies the computational claims in the paper. The mathematical justification for the finite reduction is given in Propositions 4.13 and 5.3.
+
+The code does not search for new morphisms or formally verify the mathematical arguments.
+
+## Acknowledgements
+
+The finite graph method builds on the work of:
+
+- [Cassaigne, Currie, Schaeffer and Shallit](https://arxiv.org/abs/1106.5204), Section 4.4.
+- [Jamet and Rosenfeld](https://arxiv.org/abs/2611.17999), Definitions 19 and 30, Proposition 32, Theorem 33 and Section 6.
+
+The verification code was developed with the assistance of OpenAI's ChatGPT.
