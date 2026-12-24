@@ -1,0 +1,20 @@
+Binary words checked: 1024
+Verified -62.884 < det(F) < -62.883
+|y_{i,3}| < 3.362
+|y_{n,1}| < 2.757
+D_1 / (|lambda_1| - 1) < 2.941
+|y_{n,2}| < 1.932
+D_2 / (|lambda_2| - 1) < 1.755
+|y_{i,1}| < 2.941
+|y_{i,2}| < 1.932
+|x_1| < 9.279
+|x_2| < 6.791
+|x_3| < 8.650
+|x_4| < 6.624
+|x_1| <= 9, |x_2| <= 6, |x_3| <= 8, |x_4| <= 6
+Box size: 54587
+|U| = 2211
+Internal candidates: 37
+|S| = 9 |A|^4 = 256
+|R| = 96303
+Vertices in R satisfying Equation (8): 0
