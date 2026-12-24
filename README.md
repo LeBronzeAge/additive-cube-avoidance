@@ -63,4 +63,4 @@ Propositions 4.13 and 5.3 explain why the absence of a reachable vertex satisfyi
 
 The finite graph method builds on the work of [Cassaigne, Currie, Schaeffer and Shallit](https://arxiv.org/abs/1106.5204) (Section 4.4) and [Jamet and Rosenfeld](https://arxiv.org/abs/2611.17999) (Definitions 19 and 30, Proposition 32, Theorem 33 and Section 6).
 
-The verification code was developed with the assistance of OpenAI's ChatGPT. The manuscript includes a statement describing the use of AI throughout the project.
+The verification code was developed with the assistance of OpenAI's ChatGPT.
