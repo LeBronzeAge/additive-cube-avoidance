@@ -1,0 +1,15 @@
+Binary words checked: 1024
+Absolute determinant of F exceeds 62
+Contracting bound <= 3.3613998
+Terminal 1 <= 2.7562159
+Backward 1 <= 2.9400730
+Terminal 2 <= 1.9310020
+Backward 2 <= 1.7545368
+Coordinate 1 <= 9.2788751
+Coordinate 2 <= 6.7901790
+Coordinate 3 <= 8.6492457
+Coordinate 4 <= 6.6236171
+Box size: 54587 Admissible vectors: 2211
+Internal candidates: 37
+Starting vertices: 9 Letter quadruples: 256
+Reachable vertices: 96303 Terminal hits: 0
