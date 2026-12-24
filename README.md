@@ -1,20 +1,22 @@
 # An Additive-Cube-Free Infinite Word over {0,1,3}
 
-Computational supplement to the paper by Yuxuan Jiang.
+**Yuxuan Jiang · December 2026**
 
-This repository contains the code used to verify the proposed morphism and reproduce the computational results in the paper.
+[Paper (PDF)](paper.pdf) · [Verification code](verification/) · [Expected output](verification/expected-output.txt)
+
+This repository contains the manuscript and accompanying code used to verify the proposed morphism and reproduce the computational results in the paper.
 
 ## Running the verification
 
 Requires Python 3.10 or later. No external packages are required.
 
-To run the complete verification, execute
+From the root of this repository, execute
 
 ```sh
-python3 verify_all.py
+python3 verification/verify_all.py
 ```
 
-The expected output is provided in [expected-output.txt](expected-output.txt).
+The expected output is provided in [expected-output.txt](verification/expected-output.txt).
 
 All assertions must remain enabled. A successful run terminates with exit status zero.
 
@@ -24,14 +26,14 @@ Each verification script can also be run independently.
 
 | File | Description |
 | --- | --- |
-| [verify_all.py](verify_all.py) | Runs all verification procedures |
-| [verify_binary.py](verify_binary.py) | Checks the binary alphabet case |
-| [verify_internal.py](verify_internal.py) | Checks for additive cubes within individual morphism images |
-| [verify_bounds.py](verify_bounds.py) | Verifies the spectral and coordinate bounds |
-| [verify_vectors.py](verify_vectors.py) | Enumerates the admissible vectors |
-| [verify_graph.py](verify_graph.py) | Performs the exhaustive graph search |
-| [common.py](common.py) | Shared definitions and functions |
-| [interval_arithmetic.py](interval_arithmetic.py) | Certified interval arithmetic |
+| [verify_all.py](verification/verify_all.py) | Runs all verification procedures |
+| [verify_binary.py](verification/verify_binary.py) | Checks the binary alphabet case |
+| [verify_internal.py](verification/verify_internal.py) | Checks for additive cubes within individual morphism images |
+| [verify_bounds.py](verification/verify_bounds.py) | Verifies the spectral and coordinate bounds |
+| [verify_vectors.py](verification/verify_vectors.py) | Enumerates the admissible vectors |
+| [verify_graph.py](verification/verify_graph.py) | Performs the exhaustive graph search |
+| [common.py](verification/common.py) | Shared definitions and functions |
+| [interval_arithmetic.py](verification/interval_arithmetic.py) | Certified interval arithmetic |
 
 ## Computational results
 
@@ -43,7 +45,7 @@ Each verification script can also be run independently.
 | Admissible vectors | 2,211 |
 | Starting vertices | 9 |
 | Reachable vertices | 96,303 |
-| Reachable vertices satisfying Equation (8) | 0 |
+| Reachable vertices satisfying Equation (8) | **0** |
 
 ## Verification methods
 
@@ -55,9 +57,9 @@ All binary words of length 10 are enumerated and checked for additive cubes.
 
 Each of the four images of the morphism in Equation (2) is checked exhaustively for additive cubes.
 
-### Spectral and coordinate bounds (Sections 5.2–5.3)
+### Spectral and coordinate bounds (Sections 5.2–5.4)
 
-The numerical inequalities are verified using certified interval arithmetic with rational endpoints of denominator $10^{40}$.
+The numerical bounds are verified using certified interval arithmetic with rational endpoints of denominator $10^{40}$.
 
 The implementation uses outward rounding to ensure that each computed interval contains the exact value. The characteristic polynomial and eigenvector formula are taken from the paper.
 
@@ -65,7 +67,7 @@ The implementation uses outward rounding to ensure that each computed interval c
 
 All integer vectors satisfying the coordinate bounds are enumerated and tested for membership in $U$.
 
-To accelerate the computation, the entries of $Q$ are scaled by $10^{12}$ and approximated by integers. The resulting errors are bounded by 60 scaled units. Every membership test is checked with both increased and decreased thresholds to ensure an unambiguous classification.
+To accelerate the computation, the entries of $Q$ are scaled by $10^{12}$ and approximated by integers. The resulting projection errors are bounded by 60 scaled units. Every membership test is checked with both increased and decreased thresholds to ensure an unambiguous classification.
 
 ### Exhaustive graph search (Section 6)
 
@@ -77,7 +79,7 @@ The search terminates after visiting 96,303 distinct vertices, none of which sat
 
 ## Scope
 
-The code verifies the computational claims in the paper. The mathematical justification for the finite reduction is given in Propositions 4.13 and 5.3.
+The code verifies the computational claims underlying the proof. The mathematical justification for the finite reduction is given in Propositions 4.13 and 5.3.
 
 The code does not search for new morphisms or formally verify the mathematical arguments.
 
